@@ -1,0 +1,345 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   Global Styles — Nova Portfolio
+   ======================================== */
+
+@layer base {
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #020617;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2563EB, #06B6D4);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #3b82f6, #22d3ee);
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(37, 99, 235, 0.4);
+    color: #ffffff;
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    font-family: 'Manrope', 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* ========================================
+     Glassmorphism Card
+     ======================================== */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    pointer-events: none;
+  }
+
+  .glass-card-light {
+    @apply relative overflow-hidden rounded-2xl border border-white/20;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* ========================================
+     Gradient Text
+     ======================================== */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #2563EB, #06B6D4, #FACC15);
+  }
+
+  .gradient-text-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #2563EB, #06B6D4);
+  }
+
+  /* ========================================
+     Buttons
+     ======================================== */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5
+           rounded-xl font-semibold text-white overflow-hidden
+           transition-all duration-300 ease-out;
+    background: linear-gradient(135deg, #2563EB, #06B6D4);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #3b82f6, #22d3ee);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .btn-primary:hover::before {
+    opacity: 1;
+  }
+
+  .btn-primary span {
+    position: relative;
+    z-index: 10;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5
+           rounded-xl font-semibold overflow-hidden
+           border-2 border-primary-600 text-primary-400
+           transition-all duration-300 ease-out;
+  }
+
+  .btn-outline:hover {
+    @apply bg-primary-600 text-white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+  }
+
+  .btn-accent {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5
+           rounded-xl font-semibold text-dark-950 overflow-hidden
+           transition-all duration-300 ease-out;
+    background: linear-gradient(135deg, #FACC15, #F59E0B);
+    box-shadow: 0 4px 20px rgba(250, 204, 21, 0.3);
+  }
+
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(250, 204, 21, 0.5);
+  }
+
+  /* ========================================
+     Section Heading
+     ======================================== */
+  .section-heading {
+    @apply text-center mb-16;
+  }
+
+  .section-heading .section-label {
+    @apply inline-block text-sm font-semibold uppercase tracking-[0.2em] mb-3;
+    color: #06B6D4;
+  }
+
+  .section-heading h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4;
+  }
+
+  .section-heading p {
+    @apply text-dark-400 text-lg max-w-2xl mx-auto;
+  }
+
+  /* ========================================
+     Animated Underline
+     ======================================== */
+  .animated-underline {
+    @apply relative inline-block;
+  }
+
+  .animated-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-0.5 w-0 transition-all duration-300;
+    background: linear-gradient(135deg, #2563EB, #06B6D4);
+  }
+
+  .animated-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* ========================================
+     Noise Overlay
+     ======================================== */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* ========================================
+     Scroll Progress Bar
+     ======================================== */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2563EB, #06B6D4, #FACC15);
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* ========================================
+     Skill Progress Bar Animation
+     ======================================== */
+  .skill-progress-bar {
+    @apply h-2 rounded-full;
+    background: linear-gradient(90deg, #2563EB, #06B6D4);
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ========================================
+     Timeline
+     ======================================== */
+  .timeline-line {
+    @apply absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5;
+    background: linear-gradient(180deg, #2563EB, #06B6D4, transparent);
+    transform: translateX(-50%);
+  }
+
+  /* ========================================
+     Custom Cursor Glow Effect
+     ======================================== */
+  .cursor-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+  }
+
+  /* ========================================
+     Mesh Gradient Background
+     ======================================== */
+  .mesh-gradient {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  /* ========================================
+     Fade In On Scroll (applied via JS)
+     ======================================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal-scale.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .stagger-children.active > *:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+  .stagger-children.active > *:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+  .stagger-children.active > *:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+  .stagger-children.active > *:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+  .stagger-children.active > *:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+  .stagger-children.active > *:nth-child(6) { transition-delay: 0.6s; opacity: 1; transform: translateY(0); }
+
+  /* ========================================
+     Typing Cursor
+     ======================================== */
+  .typing-cursor::after {
+    content: '|';
+    @apply text-primary-400 font-light;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+}
