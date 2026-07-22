@@ -174,7 +174,7 @@ export default function Projects() {
         {/* View More */}
         <div className="text-center mt-12">
           <a
-            href="https://github.com/nova"
+            href="https://github.com/ora-nova"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline"
